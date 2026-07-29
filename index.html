@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>Cadre</title>
+
+<!-- PWA / Add to Home Screen (Safari) -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cadre">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- Empty state, shown when there are no albums yet -->
+  <section id="empty-state" class="empty-state hidden">
+    <p class="empty-eyebrow">Planche contact vide</p>
+    <h1 class="empty-title">Aucun album pour l'instant</h1>
+    <p class="empty-copy">Crée un premier album, puis ajoute les photos qui serviront de fond à tes widgets.</p>
+    <button id="empty-create-btn" class="btn-primary">Créer un album</button>
+  </section>
+
+  <!-- Main app UI, shown once at least one album exists -->
+  <div id="main-view" class="hidden">
+
+    <header class="topbar">
+      <div class="topbar-title">
+        <p class="eyebrow" id="album-count-label">Album</p>
+        <h1 id="album-name">—</h1>
+      </div>
+      <button id="menu-btn" class="icon-btn" aria-label="Gérer l'album" title="Gérer l'album">
+        <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg>
+      </button>
+    </header>
+
+    <!-- Filmstrip: the album switcher, styled like a contact sheet strip -->
+    <nav id="filmstrip" class="filmstrip" aria-label="Changer d'album"></nav>
+
+    <!-- Masonry grid of photos for the selected album -->
+    <main id="grid" class="grid"></main>
+
+    <!-- Empty album placeholder -->
+    <div id="album-empty" class="album-empty hidden">
+      <p>Cet album n'a pas encore de photo.</p>
+      <button id="album-empty-add" class="btn-secondary">Ajouter des photos</button>
+    </div>
+
+  </div>
+
+  <!-- Floating action button -->
+  <button id="fab" class="fab hidden" aria-label="Ajouter">
+    <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+
+  <!-- FAB action sheet -->
+  <div id="action-sheet" class="sheet-overlay hidden">
+    <div class="sheet">
+      <button id="action-add-photos" class="sheet-item">Ajouter des photos</button>
+      <button id="action-new-album" class="sheet-item">Nouvel album</button>
+      <button id="action-cancel" class="sheet-item sheet-cancel">Annuler</button>
+    </div>
+  </div>
+
+  <!-- Album management sheet (rename / delete) -->
+  <div id="album-menu" class="sheet-overlay hidden">
+    <div class="sheet">
+      <button id="album-rename" class="sheet-item">Renommer l'album</button>
+      <button id="album-delete" class="sheet-item sheet-danger">Supprimer l'album</button>
+      <button id="album-menu-cancel" class="sheet-item sheet-cancel">Annuler</button>
+    </div>
+  </div>
+
+  <!-- Rename / create album prompt -->
+  <div id="prompt-overlay" class="sheet-overlay hidden">
+    <div class="prompt-box">
+      <p id="prompt-label" class="prompt-label">Nom de l'album</p>
+      <input id="prompt-input" class="prompt-input" type="text" maxlength="40" placeholder="Ex. Voyage, Nature, Minimal…">
+      <div class="prompt-actions">
+        <button id="prompt-cancel" class="btn-secondary">Annuler</button>
+        <button id="prompt-confirm" class="btn-primary">Valider</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen photo viewer -->
+  <div id="viewer" class="viewer hidden">
+    <button id="viewer-close" class="icon-btn viewer-close" aria-label="Fermer">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <img id="viewer-img" alt="">
+    <button id="viewer-delete" class="viewer-delete">Supprimer cette photo</button>
+  </div>
+
+  <input id="file-input" type="file" accept="image/*" multiple class="hidden">
+
+  <div id="toast" class="toast hidden"></div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
